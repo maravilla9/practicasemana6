@@ -49,14 +49,6 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f
 @media (max-width: 480px) { .plan { grid-template-columns: 1fr; } }
 .gloss { display: flex; flex-direction: column; gap: 4px; background: var(--green-soft); border-radius: 12px; padding: 10px 12px; font-size: .9rem; }
 .gloss b { font-family: var(--f-display); }
-.micro { margin: 6px 0 0; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; font-size: .92rem; }
-.micro li { display: flex; gap: 8px; align-items: flex-start; color: var(--muted); }
-.micro li i { font-style: normal; flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font: 700 .75rem var(--f-display); background: var(--line); color: var(--muted); }
-.micro b { display: inline !important; color: var(--violet); }
-.micro li.now { color: var(--ink); font-weight: 600; }
-.micro li.now i { background: var(--gold); color: #222; }
-.micro li.did { text-decoration: line-through; }
-.micro li.did i { background: var(--ok); color: #FFF; }
 .here { outline: 4px solid var(--gold) !important; outline-offset: 2px; animation: glow 1.4s ease-in-out infinite; position: relative; z-index: 1; }
 .plan li { display: flex; gap: 10px; align-items: center; background: var(--bg); border-radius: 12px; padding: 10px 12px; font-size: .92rem; }
 .plan .n { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--violet); color: #FFF; font: 700 .9rem var(--f-display); }
@@ -77,13 +69,15 @@ input[type=text]:focus { outline: 3px solid var(--green-soft); border-color: var
 .steps span.cur { background: var(--violet); color: #FFF; animation: pulse 1.4s ease-in-out infinite; }
 .steps span.ok { background: var(--ok); color: #FFF; }
 @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(91,43,196,.45) } 50% { box-shadow: 0 0 0 6px rgba(91,43,196,0) } }
-.hudbtns { display: flex; gap: 6px; align-items: center; }
+.hudbtns { display: flex; gap: 6px; align-items: center; white-space: nowrap; }
+@media (max-width: 440px) { .steps span { width: 28px; height: 28px; font-size: .8rem; } .steps { gap: 4px; } .icon-btn { padding: 0 9px; } .task .do { font-size: .93rem; } }
 .clk { font: 700 .95rem var(--f-display); color: var(--violet); font-variant-numeric: tabular-nums; margin-right: 4px; }
 .icon-btn { border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 999px; height: 36px; padding: 0 12px; cursor: pointer; font: 600 .88rem var(--f-body); }
-.task { display: flex; gap: 12px; align-items: flex-start; background: var(--violet-soft); border-radius: 12px; padding: 10px 12px; }
-.task .big { flex: none; font-size: 1.6rem; }
-.task b { font-family: var(--f-display); display: block; color: var(--violet); }
-.task p { margin: 0; font-size: .95rem; }
+.task { display: flex; gap: 10px; align-items: center; background: var(--violet-soft); border-radius: 12px; padding: 8px 12px; }
+.task .big { flex: none; font-size: 1.4rem; }
+.task small { display: block; font: 700 .8rem var(--f-display); color: var(--violet); }
+.task .do { margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.35; }
+.task .do b { color: var(--violet); }
 
 /* herramienta */
 .tool { padding: 0; overflow: hidden; gap: 0; }
@@ -98,7 +92,7 @@ input[type=text]:focus { outline: 3px solid var(--green-soft); border-color: var
 .tb:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 .tb.here, .tb.go { background: var(--gold); color: #222; border-color: var(--gold); animation: glow 1.4s ease-in-out infinite; }
 @keyframes glow { 0%,100% { box-shadow: 0 0 0 0 rgba(242,180,0,.6) } 50% { box-shadow: 0 0 0 6px rgba(242,180,0,0) } }
-.console { padding: 10px 12px; background: var(--bg); border-bottom: 1px solid var(--line); min-height: 3.2em; }
+.console { scroll-margin-top: 140px; padding: 10px 12px; background: var(--bg); border-bottom: 1px solid var(--line); min-height: 3.2em; }
 .msg { margin: 0; border-radius: 10px; padding: 9px 12px; font-size: .93rem; animation: slide .3s ease; }
 .msg.good { background: var(--ok-soft); }
 .msg.warn { background: var(--warn-soft); color: var(--warn-ink); }
@@ -120,7 +114,7 @@ input[type=text]:focus { outline: 3px solid var(--green-soft); border-color: var
 .rel { display: flex; flex-direction: column; align-items: center; font-size: .75rem; font-weight: 700; color: var(--muted); }
 .rel i { width: 100%; height: 2px; background: var(--muted); margin: 3px 0; }
 @media (max-width: 420px) { .canvas { grid-template-columns: 1fr; } .rel { flex-direction: row; gap: 6px; } .rel i { width: 30px; height: 2px; } }
-.props { padding: 12px; border-top: 1px solid var(--line); }
+.props { scroll-margin-top: 140px; padding: 12px; border-top: 1px solid var(--line); background: var(--violet-soft); }
 .sec { font-family: var(--f-display); font-size: .95rem; display: block; margin-bottom: 8px; }
 .prow { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .prow select { font: inherit; padding: 9px 10px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); }
@@ -166,12 +160,12 @@ const TYPES = ["CHAR(8)", "CHAR(10)", "INT", "VARCHAR(60)", "VARCHAR(40)", "CHAR
 const STEPS = [
   { t: "Cambia la matrícula de 8 a 10", ico: "✏️", m: [
     "Toca la palabra <b>matricula</b> dentro del cuadro azul <b>Alumno</b>.",
-    "Abajo aparece una lista. Elige <b>CHAR(10)</b>.",
+    "En la lista amarilla de abajo elige <b>CHAR(10)</b>.",
     "Presiona el botón verde <b>Aplicar</b>."] },
   { t: "Revisa que no haya errores", ico: "🔍", m: [
-    "Presiona el botón amarillo <b>Comprobar errores</b> (en la barra oscura).",
-    "La herramienta marcó en rojo la <b>matricula</b> del cuadro <b>Inscripcion</b>. Tócala.",
-    "En la lista elige <b>CHAR(10)</b> y presiona <b>Aplicar</b>.",
+    "Presiona el botón amarillo <b>Comprobar errores</b>, en la barra oscura.",
+    "La herramienta marcó en rojo la <b>matricula</b> del cuadro <b>Inscripcion</b> y la abrió abajo.",
+    "Abajo, en <b>Propiedades · Inscripcion.matricula</b>, elige <b>CHAR(10)</b> y presiona <b>Aplicar</b>.",
     "Presiona otra vez <b>Comprobar errores</b>."] },
   { t: "Crea la base de datos", ico: "⚙️", m: [
     "Presiona el botón amarillo <b>Generar SQL</b>. La herramienta escribe sola el código; tú no tienes que programar nada."] },
@@ -274,12 +268,8 @@ function target() {
 }
 function showGuide() {
   const task = $("#task"); if (!task) return;
-  if (S.step >= STEPS.length) { task.innerHTML = `<span class="big">🏆</span><p><b>¡Completado!</b>Laboratorio terminado.</p>`; }
-  else {
-    const st = STEPS[S.step], k = micro();
-    task.innerHTML = `<span class="big">${st.ico}</span><div><b>Paso ${S.step + 1} de 4 · ${st.t}</b>
-      <ol class="micro">${st.m.map((x, i) => `<li class="${i < k ? "did" : i === k ? "now" : ""}"><i>${i < k ? "✓" : i + 1}</i><span>${x}</span></li>`).join("")}</ol></div>`;
-  }
+  if (S.step >= STEPS.length) task.innerHTML = `<span class="big">🏆</span><p class="do">¡Laboratorio completado!</p>`;
+  else { const st = STEPS[S.step]; task.innerHTML = `<span class="big">${st.ico}</span><div><small>Paso ${S.step + 1} de 4 · ${st.t}</small><p class="do">👉 ${guide()}</p></div>`; }
   document.querySelectorAll(".here").forEach((x) => x.classList.remove("here"));
   const tg = target(); if (tg) tg.classList.add("here");
 }
@@ -303,6 +293,7 @@ function select(t, i) {
   $("#papply").addEventListener("click", () => apply(t, i, $("#ptype").value));
   $("#ptype").addEventListener("change", showGuide);
   showGuide();
+  try { p.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" }); } catch (e) {}
   beep(600, .05, "triangle", .05);
 }
 
@@ -316,7 +307,7 @@ function apply(t, i, type) {
     if (t === "Alumno" && S.step === 0) { good("Correcto: Alumno.matricula ahora es CHAR(10). Un cambio en el modelo y la herramienta lo recordará en todo el sistema."); advance(); }
     else if (t === "Inscripcion" && S.step === 0) say("good", "✓ Cambio aplicado en Inscripcion." + todo());
     else if (t === "Inscripcion") say("good", "✓ Listo: Inscripcion.matricula ahora coincide con Alumno." + todo());
-    else good("Cambio aplicado.");
+    else say("warn", `Este campo ya estaba en CHAR(10).` + todo());
     return;
   }
   const why = {
@@ -334,8 +325,9 @@ function check() {
   beep(500, .08, "square", .04);
   const a = S.model.Alumno[0].t, b = S.model.Inscripcion[1].t;
   if (a !== b) {
-    S.found = true; drawCanvas({ t: "Inscripcion", i: 1 });
-    say("warn", `⚠ <b>La herramienta encontró 1 error:</b> Inscripcion.matricula es ${b} y Alumno.matricula es ${a}. Deben ser iguales.` + todo());
+    S.found = true; select("Inscripcion", 1); drawCanvas({ t: "Inscripcion", i: 1 });
+    setTimeout(() => { try { $("#props").scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" }); } catch (e) {} }, 200);
+    say("warn", `⚠ <b>La herramienta encontró 1 error:</b> la matricula de <b>Inscripcion</b> sigue en ${b} y la de <b>Alumno</b> ya es ${a}. Deben ser iguales.` + todo());
     if (navigator.vibrate) { try { navigator.vibrate(60); } catch (e) {} }
     return;
   }
@@ -375,17 +367,8 @@ function advance() {
   S.step++; drawTasks(); sOk();
   const r = $("#steps").getBoundingClientRect(); burst(r.left + r.width / 2, r.top + 18, 18);
 }
-function say(kind, html) { const c = $("#console"); c.innerHTML = `<p class="msg ${kind}">${html}</p>`; }
+function say(kind, html) { const c = $("#console"); c.innerHTML = `<p class="msg ${kind}">${html}</p>`; if (kind === "bad") { try { c.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" }); } catch (e) {} } }
 function good(html) { say("good", html); }
-function guide() {
-  const m = S.model;
-  if (S.step === 0) return "Toca <b>matricula</b> en la tabla <b>Alumno</b>, elige <b>CHAR(10)</b> y presiona <b>Aplicar</b>.";
-  if (S.step === 1) return m.Alumno[0].t !== m.Inscripcion[1].t
-    ? "Toca <b>matricula</b> en la tabla <b>Inscripcion</b>, elige <b>CHAR(10)</b>, presiona <b>Aplicar</b> y luego <b>Comprobar errores</b>."
-    : "Presiona el botón <b>Comprobar errores</b>.";
-  if (S.step === 2) return S.validated ? "Presiona el botón <b>Generar SQL</b>." : "Presiona <b>Comprobar errores</b> y después <b>Generar SQL</b>.";
-  return "Escribe <b>2026100123</b> en Matrícula y presiona <b>Inscribir</b>.";
-}
 const todo = () => `<span class="todo">👉 Qué hacer ahora: ${guide()}</span>`;
 function slip(title, why) {
   S.slips++; say("bad", `<span class="tit">❌ ${title}</span>${why}${todo()}`); beep(330, .12, "sine", .05);
