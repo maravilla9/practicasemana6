@@ -47,6 +47,17 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f
 .problem b { color: var(--bad); font-family: var(--f-display); }
 .plan { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 @media (max-width: 480px) { .plan { grid-template-columns: 1fr; } }
+.gloss { display: flex; flex-direction: column; gap: 4px; background: var(--green-soft); border-radius: 12px; padding: 10px 12px; font-size: .9rem; }
+.gloss b { font-family: var(--f-display); }
+.micro { margin: 6px 0 0; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; font-size: .92rem; }
+.micro li { display: flex; gap: 8px; align-items: flex-start; color: var(--muted); }
+.micro li i { font-style: normal; flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font: 700 .75rem var(--f-display); background: var(--line); color: var(--muted); }
+.micro b { display: inline !important; color: var(--violet); }
+.micro li.now { color: var(--ink); font-weight: 600; }
+.micro li.now i { background: var(--gold); color: #222; }
+.micro li.did { text-decoration: line-through; }
+.micro li.did i { background: var(--ok); color: #FFF; }
+.here { outline: 4px solid var(--gold) !important; outline-offset: 2px; animation: glow 1.4s ease-in-out infinite; position: relative; z-index: 1; }
 .plan li { display: flex; gap: 10px; align-items: center; background: var(--bg); border-radius: 12px; padding: 10px 12px; font-size: .92rem; }
 .plan .n { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--violet); color: #FFF; font: 700 .9rem var(--f-display); }
 label { font-weight: 600; font-size: .92rem; }
@@ -69,7 +80,7 @@ input[type=text]:focus { outline: 3px solid var(--green-soft); border-color: var
 .hudbtns { display: flex; gap: 6px; align-items: center; }
 .clk { font: 700 .95rem var(--f-display); color: var(--violet); font-variant-numeric: tabular-nums; margin-right: 4px; }
 .icon-btn { border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 999px; height: 36px; padding: 0 12px; cursor: pointer; font: 600 .88rem var(--f-body); }
-.task { display: flex; gap: 12px; align-items: center; background: var(--violet-soft); border-radius: 12px; padding: 10px 12px; }
+.task { display: flex; gap: 12px; align-items: flex-start; background: var(--violet-soft); border-radius: 12px; padding: 10px 12px; }
 .task .big { flex: none; font-size: 1.6rem; }
 .task b { font-family: var(--f-display); display: block; color: var(--violet); }
 .task p { margin: 0; font-size: .95rem; }
@@ -85,7 +96,7 @@ input[type=text]:focus { outline: 3px solid var(--green-soft); border-color: var
 .tb { font: 600 .86rem var(--f-body); border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.12); color: #FFFFFF; border-radius: 10px; padding: 8px 12px; cursor: pointer; min-height: 40px; }
 .tb:hover { background: rgba(255,255,255,.22); }
 .tb:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
-.tb.go { background: var(--gold); color: #222; border-color: var(--gold); animation: glow 1.4s ease-in-out infinite; }
+.tb.here, .tb.go { background: var(--gold); color: #222; border-color: var(--gold); animation: glow 1.4s ease-in-out infinite; }
 @keyframes glow { 0%,100% { box-shadow: 0 0 0 0 rgba(242,180,0,.6) } 50% { box-shadow: 0 0 0 6px rgba(242,180,0,0) } }
 .console { padding: 10px 12px; background: var(--bg); border-bottom: 1px solid var(--line); min-height: 3.2em; }
 .msg { margin: 0; border-radius: 10px; padding: 9px 12px; font-size: .93rem; animation: slide .3s ease; }
@@ -153,12 +164,22 @@ footer b { color: var(--ink); }
 <script>
 const TYPES = ["CHAR(8)", "CHAR(10)", "INT", "VARCHAR(60)", "VARCHAR(40)", "CHAR(6)"];
 const STEPS = [
-  { t: "Corrige el modelo", ico: "✏️", d: "En la tabla Alumno toca el campo matricula y cámbialo a CHAR(10).", hint: "Toca el campo “matricula” dentro de la tabla Alumno. En el panel de propiedades elige CHAR(10) y presiona Aplicar." },
-  { t: "Comprueba errores", ico: "🔍", d: "Presiona “Comprobar errores” y corrige lo que encuentre la herramienta.", hint: "Presiona Comprobar errores. La herramienta te dirá qué otro campo no coincide; corrígelo igual que el primero y vuelve a comprobar." },
-  { t: "Genera la base de datos", ico: "⚙️", d: "Presiona “Generar SQL” para crear las tablas a partir del modelo.", hint: "Con el modelo sin errores, presiona el botón Generar SQL." },
-  { t: "Prueba la inscripción", ico: "🎓", d: "Inscribe a un alumno con una matrícula de 10 dígitos.", hint: "Escribe una matrícula de 10 números, por ejemplo 2026100123, y presiona Inscribir." }
+  { t: "Cambia la matrícula de 8 a 10", ico: "✏️", m: [
+    "Toca la palabra <b>matricula</b> dentro del cuadro azul <b>Alumno</b>.",
+    "Abajo aparece una lista. Elige <b>CHAR(10)</b>.",
+    "Presiona el botón verde <b>Aplicar</b>."] },
+  { t: "Revisa que no haya errores", ico: "🔍", m: [
+    "Presiona el botón amarillo <b>Comprobar errores</b> (en la barra oscura).",
+    "La herramienta marcó en rojo la <b>matricula</b> del cuadro <b>Inscripcion</b>. Tócala.",
+    "En la lista elige <b>CHAR(10)</b> y presiona <b>Aplicar</b>.",
+    "Presiona otra vez <b>Comprobar errores</b>."] },
+  { t: "Crea la base de datos", ico: "⚙️", m: [
+    "Presiona el botón amarillo <b>Generar SQL</b>. La herramienta escribe sola el código; tú no tienes que programar nada."] },
+  { t: "Prueba que ya funciona", ico: "🎓", m: [
+    "Abajo, en el cuadro <b>Matrícula</b>, escribe <b>2026100123</b>.",
+    "Presiona el botón verde <b>Inscribir</b>."] }
 ];
-const S = { name: "", step: 0, model: null, sel: null, validated: false, sql: false, t0: 0, tick: null, slips: 0, sound: true, done: false };
+const S = { name: "", found: false, step: 0, model: null, sel: null, validated: false, sql: false, t0: 0, tick: null, slips: 0, sound: true, done: false };
 const app = document.getElementById("app");
 const $ = (s) => document.querySelector(s);
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -175,8 +196,12 @@ function start() {
   app.innerHTML = `<section class="panel">
     <h2>Rescata el lunes de inscripciones</h2>
     <div class="problem"><span class="ico">🚨</span><p><b>Problema:</b> 300 alumnos de la nueva sede no se pueden inscribir. Su matrícula tiene <b>10 dígitos</b> y la base de datos solo acepta <b>8</b>.</p></div>
-    <p class="lead">Usa la herramienta CASE simulada para corregirlo en 4 pasos. Si te equivocas, la herramienta te explica por qué.</p>
+    <p class="lead">Vas a corregirlo con una herramienta CASE simulada en 4 pasos. <b>No necesitas saber programar:</b> lee la instrucción de arriba y toca lo que brille en <b style="color:#B88A00">amarillo</b>.</p>
     <ol class="plan">${STEPS.map((s, i) => `<li><span class="n">${i + 1}</span><span>${s.ico} ${s.t}</span></li>`).join("")}</ol>
+    <div class="gloss"><b>📖 Palabras que vas a ver</b>
+      <span><b>Modelo:</b> el dibujo de las tablas de la base de datos.</span>
+      <span><b>CHAR(8) / CHAR(10):</b> espacio para 8 o 10 caracteres.</span>
+      <span><b>SQL:</b> las instrucciones que crean la base de datos. La herramienta las escribe sola.</span></div>
     <label for="nm">Tu nombre</label>
     <input id="nm" type="text" maxlength="40" autocomplete="name" placeholder="Escribe tu nombre">
     <button class="btn" id="go" disabled>Entrar al laboratorio 🚀</button></section>`;
@@ -188,7 +213,7 @@ function start() {
 }
 
 function lab() {
-  Object.assign(S, { step: 0, model: freshModel(), sel: null, validated: false, sql: false, t0: Date.now(), slips: 0, done: false });
+  Object.assign(S, { found: false, step: 0, model: freshModel(), sel: null, validated: false, sql: false, t0: Date.now(), slips: 0, done: false });
   clearInterval(S.tick);
   app.innerHTML = `
   <div class="hud">
@@ -212,22 +237,51 @@ function lab() {
   </section>`;
   S.tick = setInterval(() => { const c = $("#clk"); if (c) c.textContent = fmt(Date.now() - S.t0); }, 500);
   $("#snd").addEventListener("click", () => { S.sound = !S.sound; $("#snd").textContent = S.sound ? "🔊" : "🔇"; });
-  $("#hint").addEventListener("click", () => say("hint", "💡 Pista: " + STEPS[Math.min(S.step, 3)].hint));
+  $("#hint").addEventListener("click", () => say("hint", "💡 Pista: " + guide()));
   $("#b-check").addEventListener("click", check);
   $("#b-sql").addEventListener("click", genSQL);
   $("#b-ins").addEventListener("click", testIns);
   $("#mt").addEventListener("keydown", (e) => { if (e.key === "Enter") testIns(); });
+  $("#mt").addEventListener("input", showGuide);
   drawTasks(); drawCanvas();
 }
 
 function drawTasks() {
   $("#steps").innerHTML = STEPS.map((s, i) => `<span class="${i < S.step ? "ok" : i === S.step ? "cur" : ""}" title="${s.t}">${i < S.step ? "✓" : i + 1}</span>`).join("");
-  const cur = STEPS[Math.min(S.step, 3)];
-  $("#task").innerHTML = S.step < STEPS.length
-    ? `<span class="big">${cur.ico}</span><p><b>Paso ${S.step + 1} de 4 · ${cur.t}</b>${cur.d}</p>`
-    : `<span class="big">🏆</span><p><b>¡Completado!</b>Laboratorio terminado.</p>`;
-  $("#b-check").classList.toggle("go", S.step === 1);
-  $("#b-sql").classList.toggle("go", S.step === 2);
+  showGuide();
+}
+
+function micro() {
+  const m = S.model, sel = (t, i) => S.sel && S.sel.t === t && S.sel.i === i;
+  const pt = $("#ptype");
+  if (S.step === 0) return !sel("Alumno", 0) ? 0 : (pt && pt.value === "CHAR(10)" ? 2 : 1);
+  if (S.step === 1) { if (!S.found) return 0; if (m.Alumno[0].t !== m.Inscripcion[1].t) return !sel("Inscripcion", 1) ? 1 : 2; return 3; }
+  if (S.step === 2) return 0;
+  return /^\d{10}$/.test(($("#mt") || {}).value || "") ? 1 : 0;
+}
+function guide() {
+  if (S.step >= STEPS.length) return "¡Listo!";
+  if (S.step === 2 && !S.validated) return "Presiona el botón amarillo <b>Comprobar errores</b> y después <b>Generar SQL</b>.";
+  return STEPS[S.step].m[micro()];
+}
+function target() {
+  const k = micro(), f = (t, i) => document.querySelector(`.fld[data-t="${t}"][data-i="${i}"]`);
+  if (S.step === 0) return [f("Alumno", 0), $("#ptype"), $("#papply")][k];
+  if (S.step === 1) return [$("#b-check"), f("Inscripcion", 1), k === 2 && $("#ptype") && $("#ptype").value !== "CHAR(10)" ? $("#ptype") : $("#papply"), $("#b-check")][k];
+  if (S.step === 2) return S.validated ? $("#b-sql") : $("#b-check");
+  if (S.step === 3) return [$("#mt"), $("#b-ins")][k];
+  return null;
+}
+function showGuide() {
+  const task = $("#task"); if (!task) return;
+  if (S.step >= STEPS.length) { task.innerHTML = `<span class="big">🏆</span><p><b>¡Completado!</b>Laboratorio terminado.</p>`; }
+  else {
+    const st = STEPS[S.step], k = micro();
+    task.innerHTML = `<span class="big">${st.ico}</span><div><b>Paso ${S.step + 1} de 4 · ${st.t}</b>
+      <ol class="micro">${st.m.map((x, i) => `<li class="${i < k ? "did" : i === k ? "now" : ""}"><i>${i < k ? "✓" : i + 1}</i><span>${x}</span></li>`).join("")}</ol></div>`;
+  }
+  document.querySelectorAll(".here").forEach((x) => x.classList.remove("here"));
+  const tg = target(); if (tg) tg.classList.add("here");
 }
 
 function drawCanvas(bad) {
@@ -236,6 +290,7 @@ function drawCanvas(bad) {
       <span>${f.k ? `<em>${f.k}</em>` : ""}${f.n}</span><code>${f.t}</code></button>`).join("")}</div>`;
   $("#canvas").innerHTML = tbl("Alumno") + `<div class="rel"><span>1</span><i></i><span>N</span></div>` + tbl("Inscripcion");
   document.querySelectorAll(".fld").forEach((b) => b.addEventListener("click", () => select(b.dataset.t, +b.dataset.i)));
+  if ($("#task")) showGuide();
 }
 
 function select(t, i) {
@@ -243,9 +298,11 @@ function select(t, i) {
   const f = S.model[t][i], p = $("#props");
   p.hidden = false;
   p.innerHTML = `<b class="sec">Propiedades · ${t}.${f.n}</b>
-    <div class="prow"><label for="ptype">Tipo de dato</label><select id="ptype">${TYPES.map((x) => `<option ${x === f.t ? "selected" : ""}>${x}</option>`).join("")}</select>
+    <div class="prow"><label for="ptype">Tamaño / tipo de dato</label><select id="ptype">${TYPES.map((x) => `<option ${x === f.t ? "selected" : ""}>${x}</option>`).join("")}</select>
     <button class="btn small" id="papply">Aplicar</button></div>`;
   $("#papply").addEventListener("click", () => apply(t, i, $("#ptype").value));
+  $("#ptype").addEventListener("change", showGuide);
+  showGuide();
   beep(600, .05, "triangle", .05);
 }
 
@@ -277,7 +334,7 @@ function check() {
   beep(500, .08, "square", .04);
   const a = S.model.Alumno[0].t, b = S.model.Inscripcion[1].t;
   if (a !== b) {
-    drawCanvas({ t: "Inscripcion", i: 1 });
+    S.found = true; drawCanvas({ t: "Inscripcion", i: 1 });
     say("warn", `⚠ <b>La herramienta encontró 1 error:</b> Inscripcion.matricula es ${b} y Alumno.matricula es ${a}. Deben ser iguales.` + todo());
     if (navigator.vibrate) { try { navigator.vibrate(60); } catch (e) {} }
     return;
@@ -297,7 +354,7 @@ function genSQL() {
   const code = `CREATE TABLE Alumno (\n  matricula ${m.Alumno[0].t} PRIMARY KEY,\n  nombre    ${m.Alumno[1].t},\n  carrera   ${m.Alumno[2].t}\n);\n\nCREATE TABLE Inscripcion (\n  folio     ${m.Inscripcion[0].t} PRIMARY KEY,\n  matricula ${m.Inscripcion[1].t} REFERENCES Alumno,\n  periodo   ${m.Inscripcion[2].t}\n);`;
   $("#sqlbox").hidden = false;
   const pre = $("#sql"); let k = 0;
-  const type = () => { pre.textContent = code.slice(0, k); k += 3; if (k <= code.length + 3) setTimeout(type, reduce ? 0 : 12); else { good("✓ Base de datos generada desde el modelo. Diagrama y base de datos ahora coinciden. Ahora prueba la inscripción abajo."); $("#testbox").hidden = false; advance(); setTimeout(() => { try { $("#testbox").scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" }); } catch (e) {} }, 300); } };
+  const type = () => { pre.textContent = code.slice(0, k); k += 3; if (k <= code.length + 3) setTimeout(type, reduce ? 0 : 12); else { good("✓ ¡Base de datos creada! El código verde lo escribió la herramienta sola, a partir del modelo. Ahora prueba la inscripción abajo."); $("#testbox").hidden = false; advance(); setTimeout(() => { try { $("#testbox").scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" }); } catch (e) {} }, 300); } };
   type();
 }
 
@@ -329,7 +386,7 @@ function guide() {
   if (S.step === 2) return S.validated ? "Presiona el botón <b>Generar SQL</b>." : "Presiona <b>Comprobar errores</b> y después <b>Generar SQL</b>.";
   return "Escribe <b>2026100123</b> en Matrícula y presiona <b>Inscribir</b>.";
 }
-const todo = () => `<span class="todo">👉 Qué hacer: ${guide()}</span>`;
+const todo = () => `<span class="todo">👉 Qué hacer ahora: ${guide()}</span>`;
 function slip(title, why) {
   S.slips++; say("bad", `<span class="tit">❌ ${title}</span>${why}${todo()}`); beep(330, .12, "sine", .05);
   const t = $(".tool"); t.classList.remove("nudge"); void t.offsetWidth; t.classList.add("nudge");
